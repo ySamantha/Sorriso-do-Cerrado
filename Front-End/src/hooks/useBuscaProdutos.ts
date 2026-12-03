@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import axios from 'axios';
 import { API_URL } from '../api';
 
@@ -36,6 +36,7 @@ export function useBuscaProdutos() {
   const [produtos, setProdutos] = useState<ProdutoBusca[]>([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState('');
+  const buscaAnteriorRef = useRef<string | null>(null);
 
   const atualizarFiltro = <K extends keyof Filtros>(
     chave: K,
@@ -49,6 +50,11 @@ export function useBuscaProdutos() {
 
   useEffect(() => {
     let ativo = true;
+
+    const digitandoBusca =
+      buscaAnteriorRef.current !== null &&
+      buscaAnteriorRef.current !== filtros.busca;
+    buscaAnteriorRef.current = filtros.busca;
 
     const temporizador = setTimeout(async () => {
       setCarregando(true);
@@ -80,7 +86,7 @@ export function useBuscaProdutos() {
       } finally {
         if (ativo) setCarregando(false);
       }
-    }, ATRASO_BUSCA_MS);
+    }, digitandoBusca ? ATRASO_BUSCA_MS : 0);
 
     return () => {
       ativo = false;
