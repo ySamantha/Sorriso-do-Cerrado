@@ -9,14 +9,14 @@
   flex: 1;
   grid-template-columns: minmax(0, 1fr) minmax(540px, 1fr);
   min-height: 600px;
-  background: #faf3e0;
+  background: var(--theme-page);
 }
 
 .areaVisual {
   position: relative;
   min-width: 0;
   overflow: hidden;
-  background: #d7c3ad;
+  background: var(--theme-surface-muted);
 }
 
 .imagemVisual {
@@ -32,7 +32,7 @@
   align-items: center;
   justify-content: center;
   padding: clamp(2.25rem, 4vw, 4.5rem);
-  background: #faf3e0;
+  background: var(--theme-page);
 }
 
 .formularioContainer {
@@ -47,7 +47,7 @@
 .sobretitulo {
   display: inline-block;
   margin-bottom: 0.6rem;
-  color: #8d5b4c;
+  color: var(--theme-text-heading);
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -56,14 +56,14 @@
 
 .introducao h1 {
   margin: 0;
-  color: #4a3b31;
+  color: var(--theme-text-primary);
   font-size: clamp(2rem, 3vw, 2.7rem);
   line-height: 1.15;
 }
 
 .introducao p {
   margin: 0.7rem 0 0;
-  color: #6d5c50;
+  color: var(--theme-text-secondary);
   font-size: 1rem;
 }
 
@@ -81,7 +81,7 @@
 }
 
 .campoFormulario label {
-  color: #4a3b31;
+  color: var(--theme-text-primary);
   font-size: 0.93rem;
   font-weight: 650;
 }
@@ -90,16 +90,16 @@
   width: 100%;
   min-height: 52px;
   padding: 0.8rem 0.9rem;
-  border: 1px solid #d6c8b7;
+  border: 1px solid var(--palette-border-d6c8b7);
   border-radius: 8px;
-  background: #fffdfa;
-  color: #4a3b31;
+  background: var(--theme-surface-raised);
+  color: var(--theme-text-primary);
   font: inherit;
 }
 
 .campoFormulario input:focus {
-  border-color: #8d5b4c;
-  outline: 3px solid rgba(141, 91, 76, 0.16);
+  border-color: var(--theme-border-accent);
+  outline: 3px solid var(--theme-shadow-accent);
 }
 
 .inputComIcone {
@@ -122,18 +122,18 @@
   padding: 0.35rem;
   border: 0;
   background: transparent;
-  color: #76675d;
+  color: var(--theme-text-muted);
   cursor: pointer;
 }
 
 .botaoVerSenha:hover {
-  color: #8d5b4c;
+  color: var(--theme-text-heading);
 }
 
 .ajudaSenha {
   display: block;
   grid-column: 1 / -1;
-  color: #76675d;
+  color: var(--theme-text-muted);
   font-size: 0.78rem;
   line-height: 1.4;
 }
@@ -148,8 +148,8 @@
   margin: 0;
   padding: 0.8rem 1rem;
   border-radius: 8px;
-  background: #fff0ef;
-  color: #a32121;
+  background: var(--theme-surface-danger);
+  color: var(--theme-text-danger);
   line-height: 1.45;
 }
 
@@ -159,8 +159,8 @@
   padding: 0.85rem 1.25rem;
   border: 0;
   border-radius: 8px;
-  background: #8d5b4c;
-  color: #fff;
+  background: var(--theme-surface-accent);
+  color: var(--theme-text-on-accent);
   font: inherit;
   font-size: 1rem;
   font-weight: 700;
@@ -170,17 +170,17 @@
 
 .botaoSubmit:hover {
   transform: translateY(-1px);
-  background: #714a3e;
+  background: var(--theme-surface-accent-hover);
 }
 
 .linkLogin {
-  color: #6d5c50;
+  color: var(--theme-text-secondary);
   text-align: center;
   text-decoration: none;
 }
 
 .linkLogin span {
-  color: #8d5b4c;
+  color: var(--theme-text-heading);
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
