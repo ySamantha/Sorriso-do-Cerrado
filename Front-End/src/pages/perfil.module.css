@@ -43,7 +43,7 @@
   border: none;
   border-radius: 8px;
   text-align: left;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 14px;
   transition: background-color 0.2s ease, color 0.2s ease;
   cursor: pointer;
@@ -80,7 +80,7 @@
 
 .cabecalho h1 {
   margin: 0;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 2rem;
   color: var(--palette-text-8d5b4c);
 }
@@ -185,7 +185,7 @@
 .informacoesConta h2 {
   margin: 0;
   color: var(--palette-text-4a3b31);
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 1.5rem;
 }
 
@@ -227,7 +227,7 @@
 
 .tituloSecao h2 {
   margin: 0;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 1.15rem;
   color: var(--palette-text-8d5b4c);
 }
@@ -341,7 +341,7 @@
 }
 
 .campoPerfil span {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--palette-text-4a3b31);

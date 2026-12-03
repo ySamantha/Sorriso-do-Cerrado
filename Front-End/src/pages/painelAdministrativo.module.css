@@ -17,7 +17,7 @@
 .titulo {
   margin: 0 0 1.5rem;
   color: var(--palette-text-8d5b4c);
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: clamp(1.7rem, 3vw, 2rem);
   font-weight: 700;
 }
@@ -95,7 +95,7 @@
   width: 100%;
   min-width: 620px;
   border-collapse: collapse;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
 }
 
 .tabela th,

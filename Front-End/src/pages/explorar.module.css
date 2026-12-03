@@ -30,7 +30,7 @@
 .hero h1 {
     margin: 20px 0;
     color: var(--palette-text-8b5a4b);
-    font-family: 'Inter', sans-serif;
+    font-family: var(--fonte-texto);
     font-size: 44px;
     line-height: 51px;
     font-weight: 600;
@@ -38,7 +38,7 @@
 }
 
 .hero p {
-    font-family: 'Inter', sans-serif;
+    font-family: var(--fonte-texto);
     max-width: 570px;
     margin: 0 auto;
     color: var(--palette-text-817268);
@@ -145,8 +145,7 @@
 .secaoCabecalho h2 {
     margin: 7px 0;
     color: var(--palette-text-4a3b31);
-    font-family: Georgia, serif;
-    font-size: 2rem;
+        font-size: 2rem;
     font-weight: 500;
 }
 
@@ -166,7 +165,7 @@
 }
 
 .tituloSecao {
-    font-family: 'Inter', sans-serif;
+    font-family: var(--fonte-texto);
     font-weight: 600;
     font-size: 26px;
     line-height: 100%;
@@ -235,7 +234,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--fonte-texto);
     font-size: 24px;
     font-weight: 600;
     margin-top: -38px;
@@ -252,7 +251,7 @@
 }
 
 .conteudoArtesao h3 {
-    font-family: 'Inter', sans-serif;
+    font-family: var(--fonte-texto);
     font-size: 19px;
     font-weight: 600;
     margin: 0 0 6px;
@@ -306,7 +305,7 @@
     border-radius: 12px;
     border: 1px solid var(--palette-border-e9ded0);
     color: var(--palette-text-817268);
-    font-family: 'Inter', sans-serif;
+    font-family: var(--fonte-texto);
     font-size: 0.95rem;
     margin: 0;
 }

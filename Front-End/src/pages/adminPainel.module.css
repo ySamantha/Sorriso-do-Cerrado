@@ -44,7 +44,7 @@
   border: none;
   border-radius: 8px;
   text-align: left;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 14px;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
@@ -98,7 +98,7 @@
 
 .tituloPainel {
   margin: 0;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 28px;
   font-weight: 700;
   color: var(--palette-text-8d5b4c);
@@ -106,7 +106,7 @@
 
 .nomeVendedor {
   margin: 0;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 14px;
   font-weight: 500;
   color: var(--palette-text-6b584b);
@@ -135,7 +135,7 @@
   color: var(--palette-text-6b584b);
   border: 1px solid var(--palette-border-e5dcd0);
   border-radius: 8px;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -173,14 +173,14 @@
 }
 
 .tituloCardResumo {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 14px;
   font-weight: 500;
   color: var(--palette-text-6b584b);
 }
 
 .valorCardResumo {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 26px;
   font-weight: 700;
   color: var(--palette-text-8d5b4c);
@@ -188,7 +188,7 @@
 }
 
 .detalheCardResumo {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 13px;
   color: var(--palette-text-6b584b);
 }
@@ -199,7 +199,7 @@
   padding: 0;
   border: none;
   background: transparent;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 13px;
   font-weight: 600;
   color: var(--palette-text-8d5b4c);
@@ -236,7 +236,7 @@
 
 .cabecalhoSecaoResumo h2 {
   margin: 0;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 17px;
   font-weight: 700;
   color: var(--palette-text-4a3b31);
@@ -244,14 +244,14 @@
 
 .cabecalhoSecaoResumo p {
   margin: 4px 0 0;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 13px;
   color: var(--palette-text-6b584b);
 }
 
 .estadoVazioResumo {
   margin: 12px 0 0;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 14px;
   color: var(--palette-text-6b584b);
 }
@@ -287,20 +287,20 @@
 
 .infoPedidoResumo strong,
 .valoresPedidoResumo strong {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 14px;
   color: var(--palette-text-4a3b31);
 }
 
 .infoPedidoResumo span {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 12px;
   color: var(--palette-text-6b584b);
 }
 
 .statusConfirmadoResumo,
 .statusCanceladoResumo {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 12px;
   font-weight: 600;
 }
@@ -327,7 +327,7 @@
   border: none;
   border-radius: 6px;
   padding: 6px 10px;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -365,7 +365,7 @@
 }
 
 .valorBarraGrafico {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 11px;
   font-weight: 600;
   color: var(--palette-text-6b584b);
@@ -398,7 +398,7 @@
 }
 
 .rotuloBarraGrafico {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 12px;
   font-weight: 500;
   color: var(--palette-text-5c473b);
@@ -419,7 +419,7 @@
 .tabelaAdmin {
   width: 100%;
   border-collapse: collapse;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
 }
 
 .tabelaAdmin th,
@@ -451,7 +451,7 @@
   color: var(--palette-text-4a3b31);
   border: 1px solid var(--palette-border-d0d0d0);
   border-radius: 6px;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;

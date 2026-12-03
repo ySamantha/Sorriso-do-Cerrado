@@ -6,6 +6,7 @@ import { AuthProvider } from './auth/authContext';
 import { CartProvider } from './context/carrinhoContext';
 import { NotificacaoProvider } from './context/notificacaoContext';
 
+import '@fontsource-variable/inter';
 import './global.css';
 
 const root = document.getElementById('root');

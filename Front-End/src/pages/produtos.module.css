@@ -26,7 +26,7 @@
   display: inline-block;
   margin-bottom: 16px;
   color: var(--palette-text-8d5b4c);
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
@@ -40,14 +40,14 @@
 .cabecalhoPagina h1 {
   margin: 8px 0 14px;
   color: var(--palette-text-8b5a4b);
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 40px;
   line-height: 48px;
   font-weight: 600;
 }
 
 .cabecalhoPagina p {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   max-width: 600px;
   margin: 0 auto;
   color: var(--palette-text-817268);
@@ -151,7 +151,7 @@
   border-radius: 16px;
   border: 1px solid var(--palette-border-efe6d8);
   color: var(--palette-text-65483e);
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
 }
 
 /* RESPONSIVIDADE */

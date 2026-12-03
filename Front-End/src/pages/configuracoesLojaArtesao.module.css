@@ -4,7 +4,7 @@
   flex-direction: column;
   gap: 24px;
   color: var(--palette-text-4a3b31);
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
 }
 
 .estadoCarregando {
@@ -60,7 +60,7 @@
   color: var(--palette-text-ffffff);
   border: 1px solid var(--palette-border-8d5b4c);
   border-radius: 8px;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -166,7 +166,7 @@
   border: none;
   background-color: var(--palette-surface-8d5b4c);
   color: var(--palette-text-ffffff);
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 28px;
   font-weight: 600;
   display: flex;
@@ -186,7 +186,7 @@
   background: transparent;
   border: none;
   color: var(--palette-text-6b584b);
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -224,7 +224,7 @@
   align-items: center;
   gap: 6px;
   padding: 16px;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 13px;
   font-weight: 500;
 }
@@ -276,7 +276,7 @@
   border-radius: 8px;
   background-color: var(--palette-surface-ffffff);
   color: var(--palette-text-4a3b31);
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 14px;
   outline: none;
   box-sizing: border-box;
@@ -358,7 +358,7 @@
   border: 1px solid var(--palette-border-e5dcd0);
   background-color: var(--palette-surface-ffffff);
   color: var(--palette-text-6b584b);
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -377,7 +377,7 @@
   border: 1px solid var(--palette-border-8d5b4c);
   background-color: var(--palette-surface-8d5b4c);
   color: var(--palette-text-ffffff);
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
