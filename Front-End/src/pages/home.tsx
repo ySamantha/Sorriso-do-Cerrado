@@ -11,6 +11,7 @@ import { useNotificacao } from '../context/notificacaoContext';
 
 import styles from './home.module.css';
 import { API_URL } from '../api';
+import { sortear } from '../utils/aleatorio';
 
 interface Produto {
   id: number;
@@ -24,6 +25,8 @@ interface Banner {
   titulo: string;
   imagemURL: string;
 }
+
+const QUANTIDADE_DESTAQUES = 3;
 
 function Home() {
   const [produtosDestaque, setProdutosDestaque] = useState<Produto[]>([]);
@@ -58,7 +61,7 @@ function Home() {
   const buscarProdutos = async () => {
     try {
       const response = await axios.get(`${API_URL}/produtos`);
-      setProdutosDestaque(response.data.slice(0, 3));
+      setProdutosDestaque(sortear(response.data, QUANTIDADE_DESTAQUES));
     } catch (error) {
       console.error('Erro ao buscar produtos:', error);
     }

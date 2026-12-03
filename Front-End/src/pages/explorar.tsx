@@ -1,5 +1,5 @@
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
 
@@ -10,6 +10,7 @@ import CartaoArtesao, { type Artesao } from '../componentes/cartaoArtesao';
 import PainelFiltros from '../componentes/painelFiltros';
 import { useBuscaProdutos } from '../hooks/useBuscaProdutos';
 import { useFavoritosIds } from '../hooks/useFavoritosIds';
+import { embaralhar, sortear } from '../utils/aleatorio';
 
 import styles from './explorar.module.css';
 import { API_URL } from '../api';
@@ -25,6 +26,8 @@ const categorias = [
     'Jardim e plantas',
     'Presentes e lembranças',
 ];
+
+const QUANTIDADE_DESTAQUES = 3;
 
 function Explorar() {
     const {
@@ -44,7 +47,7 @@ function Explorar() {
     useEffect(() => {
         axios
             .get<Artesao[]>(`${API_URL}/usuarios/artesaos`)
-            .then(({ data }) => setArtesaosBanco(data))
+            .then(({ data }) => setArtesaosBanco(embaralhar(data)))
             .catch((error) =>
                 console.error('Erro ao buscar artesãos na tela explorar:', error)
             );
@@ -75,6 +78,13 @@ function Explorar() {
 
         return correspondeBusca && correspondeCategoria;
     });
+
+    const artesaosDestaque = artesaosFiltrados.slice(0, QUANTIDADE_DESTAQUES);
+
+    const produtosDestaque = useMemo(
+        () => sortear(produtos, QUANTIDADE_DESTAQUES),
+        [produtos]
+    );
 
     return (
         <div className={styles.paginaExplorar}>
@@ -146,7 +156,7 @@ function Explorar() {
                         </div>
 
                         <div className={styles.gradeProdutos}>
-                            {produtos.map((produto) => (
+                            {produtosDestaque.map((produto) => (
                                 <CartaoProduto
                                     key={produto.id}
                                     product={produto}
@@ -171,7 +181,7 @@ function Explorar() {
                         </div>
 
                         <div className={styles.gradeArtesaos}>
-                            {artesaosFiltrados.map((artesao) => (
+                            {artesaosDestaque.map((artesao) => (
                                 <CartaoArtesao key={artesao.id} artesao={artesao} compacto />
                             ))}
                         </div>
