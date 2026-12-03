@@ -27,7 +27,8 @@ const categorias = [
     'Presentes e lembranças',
 ];
 
-const QUANTIDADE_DESTAQUES = 3;
+const QUANTIDADE_PRODUTOS_DESTAQUE = 4;
+const QUANTIDADE_ARTESAOS_DESTAQUE = 3;
 
 function Explorar() {
     const {
@@ -79,10 +80,10 @@ function Explorar() {
         return correspondeBusca && correspondeCategoria;
     });
 
-    const artesaosDestaque = artesaosFiltrados.slice(0, QUANTIDADE_DESTAQUES);
+    const artesaosDestaque = artesaosFiltrados.slice(0, QUANTIDADE_ARTESAOS_DESTAQUE);
 
     const produtosDestaque = useMemo(
-        () => sortear(produtos, QUANTIDADE_DESTAQUES),
+        () => sortear(produtos, QUANTIDADE_PRODUTOS_DESTAQUE),
         [produtos]
     );
 
