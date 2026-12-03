@@ -4,7 +4,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 
 import BarraNavegacao from '../componentes/barraNavegacao';
 import Rodape from '../componentes/rodape';
-import CartaoProduto from '../componentes/cards';
+import CartaoProduto from '../componentes/cartaoProduto';
 import { useAuth } from '../auth/authContext';
 import { useNotificacao } from '../context/notificacaoContext';
 

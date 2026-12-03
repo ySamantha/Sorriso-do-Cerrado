@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-import CardProduto from '../componentes/cards';
+import CardProduto from '../componentes/cartaoProduto';
 import BarraNavegacao from '../componentes/barraNavegacao';
 import Rodape from '../componentes/rodape';
 import { useAuth } from '../auth/authContext';

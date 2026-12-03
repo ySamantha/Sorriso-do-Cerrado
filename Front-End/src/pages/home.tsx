@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
 
 import BarraNavegacao from '../componentes/barraNavegacao';
-import CartaoProduto from '../componentes/cards';
+import CartaoProduto from '../componentes/cartaoProduto';
 import Rodape from '../componentes/rodape';
 
 import { imagens } from '../imagens';

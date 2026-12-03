@@ -5,7 +5,8 @@ import { Link } from 'react-router-dom';
 
 import BarraNavegacao from '../componentes/barraNavegacao';
 import Rodape from '../componentes/rodape';
-import CartaoProduto from '../componentes/cards';
+import CartaoProduto from '../componentes/cartaoProduto';
+import CartaoArtesao, { type Artesao } from '../componentes/cartaoArtesao';
 import PainelFiltros from '../componentes/painelFiltros';
 import { useBuscaProdutos } from '../hooks/useBuscaProdutos';
 import { useFavoritosIds } from '../hooks/useFavoritosIds';
@@ -24,17 +25,6 @@ const categorias = [
     'Jardim e plantas',
     'Presentes e lembranças',
 ];
-
-interface Artesao {
-    id: string | number;
-    nome: string;
-    iniciais: string;
-    avatar: string | null;
-    bannerImage: string | null;
-    localizacao: string;
-    categoria: string;
-    avaliacao: string;
-}
 
 function Explorar() {
     const {
@@ -182,38 +172,7 @@ function Explorar() {
 
                         <div className={styles.gradeArtesaos}>
                             {artesaosFiltrados.map((artesao) => (
-                                <Link
-                                    to={`/loja-artesao/${artesao.id}`}
-                                    className={styles.cartaoArtesao}
-                                    key={artesao.id}
-                                >
-                                    <div className={styles.bannerArtesao}>
-                                        {artesao.bannerImage && (
-                                            <img src={artesao.bannerImage} alt="" />
-                                        )}
-                                    </div>
-
-                                    <div className={styles.conteudoArtesao}>
-                                        <div className={styles.avatarArtesao}>
-                                            {artesao.avatar ? (
-                                                <img src={artesao.avatar} alt={artesao.nome} />
-                                            ) : (
-                                                <span>{artesao.iniciais}</span>
-                                            )}
-                                        </div>
-
-                                        <h3>{artesao.nome}</h3>
-
-                                        <p className={styles.localizacaoCategoriaArtesao}>
-                                            {artesao.localizacao} • {artesao.categoria}
-                                        </p>
-
-                                        <div className={styles.avaliacaoArtesao}>
-                                            <span>★</span>
-                                            <p>{artesao.avaliacao} de avaliação</p>
-                                        </div>
-                                    </div>
-                                </Link>
+                                <CartaoArtesao key={artesao.id} artesao={artesao} compacto />
                             ))}
                         </div>
                     </section>

@@ -5,7 +5,7 @@ import { useCart } from '../context/carrinhoContext';
 import { useAuth } from '../auth/authContext';
 import { useNotificacao } from '../context/notificacaoContext';
 import ImagemProduto from './imagemProduto';
-import styles from './cards.module.css';
+import styles from './cartaoProduto.module.css';
 import { API_URL } from '../api';
 
 interface Product {
@@ -111,7 +111,9 @@ function CartaoProduto({
           className={styles.cartaoProdutoImagem}
         />
 
-        <h3 className={styles.cartaoProdutoNome}>{product.nome}</h3>
+        <h3 className={styles.cartaoProdutoNome} title={product.nome}>
+          {product.nome}
+        </h3>
 
         <p className={styles.cartaoProdutoPreco}>
           R$ {precoNumerico.toFixed(2)}

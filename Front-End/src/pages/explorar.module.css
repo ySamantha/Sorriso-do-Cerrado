@@ -187,112 +187,11 @@
     display: none;
 }
 
-/* CARDS DE ARTESÃOS */
-.cartaoArtesao {
-    display: block;
-    text-decoration: none;
-    width: 100%;
-    height: 294px;
-    min-width: 0;
-    background: var(--palette-surface-ffffff);
-    border-radius: 16px;
-    overflow: hidden;
-    color: var(--palette-text-4a3029);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.cartaoArtesao:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 20px var(--palette-shadow-rgba-74-59-49-0-08);
-}
-
-.bannerArtesao {
-    width: 100%;
-    height: 125px;
-    background: var(--palette-surface-e6cdaa);
-    overflow: hidden;
-}
-
-.bannerArtesao img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.conteudoArtesao {
-    padding: 0 20px 16px;
-    position: relative;
-}
-
-.avatarArtesao {
-    width: 76px;
-    height: 76px;
-    border-radius: 50%;
-    background: var(--palette-surface-8d5b4c);
-    border: 4px solid var(--palette-border-ffffff);
-    color: var(--palette-text-ffffff);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--fonte-texto);
-    font-size: 24px;
-    font-weight: 600;
-    margin-top: -38px;
-    margin-bottom: 8px;
-    position: relative;
-    overflow: hidden;
-}
-
-.avatarArtesao img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 50%;
-}
-
-.conteudoArtesao h3 {
-    font-family: var(--fonte-texto);
-    font-size: 19px;
-    font-weight: 600;
-    margin: 0 0 6px;
-    color: var(--palette-text-3f2b25);
-}
-
-.localizacaoCategoriaArtesao {
-    font-size: 13px;
-    color: var(--palette-text-65483e);
-    margin: 0;
-}
-
-.avaliacaoArtesao {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: 8px;
-}
-
-.avaliacaoArtesao span {
-    color: var(--palette-text-d28a20);
-    font-size: 18px;
-}
-
-.avaliacaoArtesao p {
-    margin: 0;
-    font-size: 13px;
-    color: var(--palette-text-65483e);
-}
-
-@media (max-width: 600px) {
-    .cartaoArtesao {
-        height: 294px;
-    }
-}
-
 /* GRID DE PRODUTOS */
 
 .gradeProdutos {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--largura-min-cartao-produto), 100%), 1fr));
     gap: 24px;
     width: 100%;
 }
@@ -342,15 +241,13 @@
         font-size: 1.6rem;
     }
 
-    .gradeArtesaos,
-    .gradeProdutos {
+    .gradeArtesaos {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 @media (max-width: 600px) {
-    .gradeArtesaos,
-    .gradeProdutos {
+    .gradeArtesaos {
         grid-template-columns: 1fr;
     }
 }

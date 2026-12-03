@@ -6,7 +6,7 @@ import { authClient } from '../auth/auth-client';
 import { useNotificacao } from '../context/notificacaoContext';
 import AvatarUsuario from '../componentes/avatarUsuario';
 import BarraNavegacao from '../componentes/barraNavegacao';
-import CardProduto from '../componentes/cards';
+import CardProduto from '../componentes/cartaoProduto';
 import Rodape from '../componentes/rodape';
 import styles from './perfil.module.css';
 import { API_URL } from '../api';
