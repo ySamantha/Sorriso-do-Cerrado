@@ -1,13 +1,13 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import axios from 'axios';
-import { useSearchParams, useNavigate } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { useAuth } from '../auth/authContext';
 import BarraNavegacao from '../componentes/barraNavegacao';
 import Rodape from '../componentes/rodape';
+import { MenuPainel, MenuPerfil } from '../componentes/menuLateral';
 import styles from './mensagens.module.css';
-
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+import { API_URL } from '../api';
 
 interface Conversa {
     id: number;
@@ -23,7 +23,6 @@ interface Conversa {
     mensagensNaoLidas: number;
 }
 
-
 interface Mensagem {
     id: number;
     conversaId: number;
@@ -34,9 +33,13 @@ interface Mensagem {
 }
 
 function Mensagens() {
-    const { user, isAuthenticated, isArtisan } = useAuth();
+    const { user, isAuthenticated, isArtisan, isAdmin } = useAuth();
     const [searchParams, setSearchParams] = useSearchParams();
-    const navigate = useNavigate();
+
+    const origem = searchParams.get('origem');
+    const podeAcessarPainel = isArtisan || isAdmin;
+    const mostrarMenuPainel =
+        podeAcessarPainel && (origem === 'painel' || (origem !== 'perfil' && isArtisan));
 
     const [conversas, setConversas] = useState<Conversa[]>([]);
     const [mensagens, setMensagens] = useState<Mensagem[]>([]);
@@ -48,6 +51,7 @@ function Mensagens() {
 
     const conversaInicialRef = useRef(Number(searchParams.get('conversa')));
     const conversaAtivaRef = useRef<number | null>(conversaAtiva);
+    const historicoRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         conversaAtivaRef.current = conversaAtiva;
@@ -113,7 +117,11 @@ function Mensagens() {
 
     useEffect(() => {
         if (conversaAtiva !== null) {
-            setSearchParams({ conversa: String(conversaAtiva) });
+            setSearchParams((atuais) => {
+                const novos = new URLSearchParams(atuais);
+                novos.set('conversa', String(conversaAtiva));
+                return novos;
+            });
             void buscarMensagens(conversaAtiva);
         }
     }, [conversaAtiva, buscarMensagens, setSearchParams]);
@@ -128,6 +136,14 @@ function Mensagens() {
 
         return () => window.clearInterval(intervalo);
     }, [conversaAtiva, buscarMensagens, buscarConversas]);
+
+    const idUltimaMensagem = mensagens[mensagens.length - 1]?.id;
+    useEffect(() => {
+        const historico = historicoRef.current;
+        if (historico) {
+            historico.scrollTop = historico.scrollHeight;
+        }
+    }, [idUltimaMensagem]);
 
     const enviarMensagem = async (event: React.FormEvent) => {
         event.preventDefault();
@@ -179,90 +195,11 @@ function Mensagens() {
 
             <main className={styles.conteudo}>
                 <div className={styles.layoutMensagens}>
-                    <aside className={styles.barraLateral}>
-                        <nav className={styles.menuLateral} aria-label="Menu da conta">
-
-                            {isArtisan ? (
-                                <>
-                                    <button
-                                        type="button"
-                                        className={styles.itemMenu}
-                                        onClick={() => navigate('/admin?aba=resumo')}
-                                    >
-                                        Resumo
-                                    </button>
-
-                                    <button
-                                        type="button"
-                                        className={styles.itemMenu}
-                                        onClick={() => navigate('/admin?aba=produtos')}
-                                    >
-                                        Produtos
-                                    </button>
-
-                                    <button
-                                        type="button"
-                                        className={styles.itemMenu}
-                                        onClick={() => navigate('/admin?aba=pedidos')}
-                                    >
-                                        Pedidos
-                                    </button>
-
-                                    <button
-                                        type="button"
-                                        className={styles.itemMenuAtivo}
-                                        aria-current="page"
-                                    >
-                                        Mensagens
-                                    </button>
-
-                                    <button
-                                        type="button"
-                                        className={styles.itemMenu}
-                                        onClick={() =>
-                                            navigate('/admin?aba=configuracoes-loja')
-                                        }
-                                    >
-                                        Configurações da loja
-                                    </button>
-                                </>
-                            ) : (
-                                <>
-                                    <button
-                                        type="button"
-                                        className={styles.itemMenu}
-                                        onClick={() => navigate('/perfil?aba=visao-geral')}
-                                    >
-                                        Visão Geral
-                                    </button>
-
-                                    <button
-                                        type="button"
-                                        className={styles.itemMenuAtivo}
-                                        aria-current="page"
-                                    >
-                                        Mensagens
-                                    </button>
-
-                                    <button
-                                        type="button"
-                                        className={styles.itemMenu}
-                                        onClick={() => navigate('/perfil?aba=editar-dados')}
-                                    >
-                                        Editar dados
-                                    </button>
-
-                                    <button
-                                        type="button"
-                                        className={styles.itemMenu}
-                                        onClick={() => navigate('/perfil?aba=alterar-senha')}
-                                    >
-                                        Alterar senha
-                                    </button>
-                                </>
-                            )}
-                        </nav>
-                    </aside>
+                    {mostrarMenuPainel ? (
+                        <MenuPainel abaAtiva="mensagens" />
+                    ) : (
+                        <MenuPerfil abaAtiva="mensagens" />
+                    )}
 
                     <section className={styles.areaPrincipal}>
                         <header className={styles.cabecalho}>
@@ -336,7 +273,7 @@ function Mensagens() {
                                             </div>
                                         </header>
 
-                                        <div className={styles.historico}>
+                                        <div className={styles.historico} ref={historicoRef}>
                                             {mensagens.length === 0 ? (
                                                 <p className={styles.estadoVazio}>
                                                     Envie a primeira mensagem desta conversa.

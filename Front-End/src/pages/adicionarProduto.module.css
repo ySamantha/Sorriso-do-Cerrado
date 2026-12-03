@@ -45,7 +45,7 @@
 
 .cabecalho h2 {
   margin: 0;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 26px;
   font-weight: 700;
   color: var(--palette-text-8d5b4c);
@@ -53,7 +53,7 @@
 
 .subtitulo {
   margin: 4px 0 0;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 14px;
   color: var(--palette-text-6b584b);
 }
@@ -68,7 +68,7 @@
   border: 1px solid var(--palette-border-e5dcd0);
   background-color: var(--palette-surface-ffffff);
   color: var(--palette-text-6b584b);
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
@@ -100,7 +100,7 @@
 }
 
 .campoFormulario label {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 13px;
   font-weight: 600;
   color: var(--palette-text-4a3b31);
@@ -113,7 +113,7 @@
   padding: 12px 14px;
   border: 1px solid var(--palette-border-e5dcd0);
   border-radius: 8px;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 14px;
   box-sizing: border-box;
   background-color: var(--palette-surface-ffffff);
@@ -179,7 +179,7 @@
 
 .textoPrincipalUpload {
   margin: 0;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 14px;
   color: var(--palette-text-4a3b31);
 }
@@ -189,7 +189,7 @@
 }
 
 .textoSecundarioUpload {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 12px;
   color: var(--palette-text-7a6b60);
 }
@@ -219,7 +219,7 @@
 }
 
 .nomeArquivo {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 14px;
   font-weight: 600;
   color: var(--palette-text-4a3b31);
@@ -227,7 +227,7 @@
 }
 
 .dicaTroca {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 12px;
   color: var(--palette-text-7a6b60);
 }
@@ -239,7 +239,7 @@
   border: 1px solid var(--palette-border-e5dcd0);
   background-color: var(--palette-surface-ffebee);
   color: var(--palette-text-c62828);
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -250,7 +250,7 @@
   align-items: center;
   gap: 12px;
   color: var(--palette-text-7a6b60);
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 12px;
   font-weight: 500;
 }
@@ -280,7 +280,7 @@
   padding: 14px 20px;
   border: none;
   border-radius: 8px;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;

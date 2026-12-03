@@ -5,7 +5,8 @@ import { useCart } from '../context/carrinhoContext';
 import { useAuth } from '../auth/authContext';
 import { useNotificacao } from '../context/notificacaoContext';
 import ImagemProduto from './imagemProduto';
-import styles from './cards.module.css';
+import styles from './cartaoProduto.module.css';
+import { API_URL } from '../api';
 
 interface Product {
   id: number;
@@ -60,7 +61,7 @@ function CartaoProduto({
 
     try {
       if (isFavorited) {
-        await axios.delete(`http://localhost:3000/favoritos/${product.id}`, {
+        await axios.delete(`${API_URL}/favoritos/${product.id}`, {
           withCredentials: true,
         });
 
@@ -72,7 +73,7 @@ function CartaoProduto({
         }
       } else {
         await axios.post(
-          'http://localhost:3000/favoritos',
+          `${API_URL}/favoritos`,
           { id_produto: product.id },
           { withCredentials: true }
         );
@@ -110,7 +111,9 @@ function CartaoProduto({
           className={styles.cartaoProdutoImagem}
         />
 
-        <h3 className={styles.cartaoProdutoNome}>{product.nome}</h3>
+        <h3 className={styles.cartaoProdutoNome} title={product.nome}>
+          {product.nome}
+        </h3>
 
         <p className={styles.cartaoProdutoPreco}>
           R$ {precoNumerico.toFixed(2)}

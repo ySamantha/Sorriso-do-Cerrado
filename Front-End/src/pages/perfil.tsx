@@ -6,11 +6,11 @@ import { authClient } from '../auth/auth-client';
 import { useNotificacao } from '../context/notificacaoContext';
 import AvatarUsuario from '../componentes/avatarUsuario';
 import BarraNavegacao from '../componentes/barraNavegacao';
-import CardProduto from '../componentes/cards';
+import CardProduto from '../componentes/cartaoProduto';
 import Rodape from '../componentes/rodape';
+import { MenuPerfil, type AbaPerfil } from '../componentes/menuLateral';
 import styles from './perfil.module.css';
-
-type AbaPerfil = 'visao-geral' | 'editar-dados' | 'alterar-senha';
+import { API_URL } from '../api';
 
 interface Pedido {
   id: number;
@@ -26,7 +26,6 @@ interface ProdutoFavorito {
   imagemURL?: string;
 }
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 const TAMANHO_MAXIMO_FOTO = 10 * 1024 * 1024;
 
 function Perfil() {
@@ -249,53 +248,7 @@ function Perfil() {
 
       <main className={styles.conteudo}>
         <div className={styles.layoutPerfil}>
-          {/* Barra Lateral */}
-          <aside className={styles.barraLateral}>
-            <nav className={styles.menuLateral} aria-label="Menu do perfil">
-              <button
-                type="button"
-                className={
-                  abaAtiva === 'visao-geral'
-                    ? styles.itemMenuAtivo
-                    : styles.itemMenu
-                }
-                onClick={() => setAbaAtiva('visao-geral')}
-              >
-                Visão geral
-              </button>
-
-              <Link
-                to="/mensagens"
-                className={styles.itemMenu}
-              >
-                Mensagens
-              </Link>
-
-              <button
-                type="button"
-                className={
-                  abaAtiva === 'editar-dados'
-                    ? styles.itemMenuAtivo
-                    : styles.itemMenu
-                }
-                onClick={() => setAbaAtiva('editar-dados')}
-              >
-                Editar dados
-              </button>
-
-              <button
-                type="button"
-                className={
-                  abaAtiva === 'alterar-senha'
-                    ? styles.itemMenuAtivo
-                    : styles.itemMenu
-                }
-                onClick={() => setAbaAtiva('alterar-senha')}
-              >
-                Alterar senha
-              </button>
-            </nav>
-          </aside>
+          <MenuPerfil abaAtiva={abaAtiva} onSelecionarAba={setAbaAtiva} />
 
           {/* Área Principal */}
           <div className={styles.areaPrincipal}>

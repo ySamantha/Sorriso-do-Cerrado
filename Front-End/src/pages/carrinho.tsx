@@ -9,6 +9,7 @@ import ImagemProduto from '../componentes/imagemProduto';
 import Rodape from '../componentes/rodape';
 import PagamentoPix, { type DadosPix } from '../componentes/pagamentoPix';
 import styles from './carrinho.module.css';
+import { API_URL } from '../api';
 
 type Etapa = 'carrinho' | 'pagamento' | 'concluida';
 
@@ -42,7 +43,7 @@ function Carrinho() {
     setCarregando(true);
     try {
       const { data } = await axios.post(
-        'http://localhost:3000/vendas',
+        `${API_URL}/vendas`,
         {
           nomeCliente: user?.name || 'Cliente',
           telefoneCliente: 'Não informado',

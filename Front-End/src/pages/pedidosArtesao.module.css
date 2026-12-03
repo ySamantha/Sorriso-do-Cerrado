@@ -4,7 +4,7 @@
   flex-direction: column;
   gap: 24px;
   color: var(--palette-text-4a3b31);
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
 }
 
 .cabecalho {

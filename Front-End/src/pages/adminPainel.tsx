@@ -3,15 +3,13 @@ import axios from 'axios';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import BarraNavegacao from '../componentes/barraNavegacao';
 import Rodape from '../componentes/rodape';
+import { MenuPainel, type AbaPainel } from '../componentes/menuLateral';
 import { useAuth } from '../auth/authContext';
 import { useNotificacao } from '../context/notificacaoContext';
 import PedidosArtesao from './pedidosArtesao';
 import ConfiguracoesLojaArtesao from './configuracoesLojaArtesao';
 import styles from './adminPainel.module.css';
-
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
-
-type AbaPainel = 'resumo' | 'produtos' | 'pedidos' | 'configuracoes-loja';
+import { API_URL } from '../api';
 
 interface Produto {
   id: number;
@@ -174,7 +172,7 @@ function AdminPainel() {
 
   const fetchProdutos = async () => {
     try {
-      const response = await axios.get('http://localhost:3000/produtos/meus', {
+      const response = await axios.get(`${API_URL}/produtos/meus`, {
         withCredentials: true,
       });
 
@@ -265,7 +263,7 @@ function AdminPainel() {
 
     if (confirmar) {
       try {
-        await axios.delete(`http://localhost:3000/produtos/${id}`, {
+        await axios.delete(`${API_URL}/produtos/${id}`, {
           withCredentials: true,
         });
 
@@ -309,66 +307,7 @@ function AdminPainel() {
 
       <main className={styles.conteudoGeral}>
         <div className={styles.layoutPainel}>
-          {/* Barra Lateral */}
-          <aside className={styles.barraLateral}>
-            <nav className={styles.menuLateral}>
-              <button
-                type="button"
-                className={
-                  abaAtiva === 'resumo'
-                    ? styles.itemMenuAtivo
-                    : styles.itemMenu
-                }
-                onClick={() => setAbaAtiva('resumo')}
-              >
-                Resumo
-              </button>
-
-              <button
-                type="button"
-                className={
-                  abaAtiva === 'produtos'
-                    ? styles.itemMenuAtivo
-                    : styles.itemMenu
-                }
-                onClick={() => setAbaAtiva('produtos')}
-              >
-                Produtos
-              </button>
-
-              <button
-                type="button"
-                className={
-                  abaAtiva === 'pedidos'
-                    ? styles.itemMenuAtivo
-                    : styles.itemMenu
-                }
-                onClick={() => setAbaAtiva('pedidos')}
-              >
-                Pedidos
-              </button>
-
-              <button
-                type="button"
-                className={styles.itemMenu}
-                onClick={() => navigate('/mensagens')}
-              >
-                Mensagens
-              </button>
-
-              <button
-                type="button"
-                className={
-                  abaAtiva === 'configuracoes-loja'
-                    ? styles.itemMenuAtivo
-                    : styles.itemMenu
-                }
-                onClick={() => setAbaAtiva('configuracoes-loja')}
-              >
-                Configurações da loja
-              </button>
-            </nav>
-          </aside>
+          <MenuPainel abaAtiva={abaAtiva} onSelecionarAba={setAbaAtiva} />
 
           {/* Área Principal */}
           <section className={styles.areaPrincipal}>
@@ -445,7 +384,7 @@ function AdminPainel() {
                     <button
                       type="button"
                       className={styles.linkCardResumo}
-                      onClick={() => navigate('/mensagens')}
+                      onClick={() => navigate('/mensagens?origem=painel')}
                     >
                       {mensagensNaoLidas === 0
                         ? 'Nenhuma pendente • Abrir chat'

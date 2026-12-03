@@ -18,60 +18,12 @@
   gap: 2.25rem;
 }
 
-/* BARRA LATERAL */
-
-.barraLateral {
-  width: 240px;
-  flex-shrink: 0;
-  background: var(--palette-surface-ffffff);
-  border: 1px solid var(--palette-border-efe6d8);
-  border-radius: 12px;
-  padding: 14px;
-  box-shadow: 0 4px 14px var(--palette-shadow-rgba-74-59-49-0-04);
-}
-
-.menuLateral {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.itemMenu,
-.itemMenuAtivo {
-  width: 100%;
-  padding: 12px 16px;
-  border: none;
-  border-radius: 8px;
-  text-align: left;
-  font-family: 'Inter', sans-serif;
-  font-size: 14px;
-  transition: background-color 0.2s ease, color 0.2s ease;
-  cursor: pointer;
-}
-
-.itemMenu {
-  background-color: transparent;
-  color: var(--palette-text-5c473b);
-  font-weight: 500;
-}
-
-.itemMenu:hover {
-  background-color: var(--palette-surface-faf3e0);
-  color: var(--palette-text-8d5b4c);
-}
-
-.itemMenuAtivo {
-  background-color: var(--palette-surface-8d5b4c);
-  color: var(--palette-text-ffffff);
-  font-weight: 600;
-}
-
 /* ÁREA PRINCIPAL */
 
 .areaPrincipal {
   flex: 1;
   min-width: 0;
-  max-width: 1040px;
+  max-width: 1600px;
 }
 
 .cabecalho {
@@ -80,7 +32,7 @@
 
 .cabecalho h1 {
   margin: 0;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 2rem;
   color: var(--palette-text-8d5b4c);
 }
@@ -185,7 +137,7 @@
 .informacoesConta h2 {
   margin: 0;
   color: var(--palette-text-4a3b31);
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 1.5rem;
 }
 
@@ -227,7 +179,7 @@
 
 .tituloSecao h2 {
   margin: 0;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 1.15rem;
   color: var(--palette-text-8d5b4c);
 }
@@ -341,7 +293,7 @@
 }
 
 .campoPerfil span {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fonte-texto);
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--palette-text-4a3b31);
@@ -374,11 +326,6 @@
   .layoutPerfil {
     flex-direction: column;
     gap: 1.5rem;
-  }
-
-  .barraLateral {
-    width: 100%;
-    box-sizing: border-box;
   }
 
   .areaPrincipal {

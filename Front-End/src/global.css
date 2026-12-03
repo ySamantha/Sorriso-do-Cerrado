@@ -1,7 +1,19 @@
 @import './theme.css';
 
+:root {
+  --largura-min-cartao-produto: 230px;
+  --fonte-texto: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
 * {
   box-sizing: border-box;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
 }
 
 html {
@@ -10,7 +22,7 @@ html {
 
 body {
   margin: 0;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: var(--fonte-texto);
   background-color: var(--theme-page);
   color: var(--theme-text-primary);
   line-height: 1.6;

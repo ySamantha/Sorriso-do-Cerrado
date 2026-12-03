@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 import BarraNavegacao from '../componentes/barraNavegacao';
 import Rodape from '../componentes/rodape';
-import CartaoProduto from '../componentes/cards';
+import CartaoProduto from '../componentes/cartaoProduto';
 import PainelFiltros from '../componentes/painelFiltros';
 import { useBuscaProdutos } from '../hooks/useBuscaProdutos';
 import { useFavoritosIds } from '../hooks/useFavoritosIds';

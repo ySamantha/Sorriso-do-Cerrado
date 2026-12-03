@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { useAuth } from '../auth/authContext';
+import { API_URL } from '../api';
 
 export function useFavoritosIds() {
   const { isAuthenticated } = useAuth();
@@ -15,7 +16,7 @@ export function useFavoritosIds() {
     let ativo = true;
 
     axios
-      .get<{ id: number }[]>('http://localhost:3000/favoritos', {
+      .get<{ id: number }[]>(`${API_URL}/favoritos`, {
         withCredentials: true,
       })
       .then(({ data }) => {

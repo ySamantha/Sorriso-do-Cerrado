@@ -11,8 +11,7 @@ import DadosRecebimentoCampos, {
 import { useAuth } from '../auth/authContext';
 import { useNotificacao } from '../context/notificacaoContext';
 import styles from './cadastroArtesao.module.css';
-
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+import { API_URL } from '../api';
 
 interface Endereco {
   cep: string;

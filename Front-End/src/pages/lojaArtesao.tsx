@@ -4,13 +4,12 @@ import { useNavigate, useParams } from 'react-router-dom';
 
 import BarraNavegacao from '../componentes/barraNavegacao';
 import Rodape from '../componentes/rodape';
-import CartaoProduto from '../componentes/cards';
+import CartaoProduto from '../componentes/cartaoProduto';
 import { useAuth } from '../auth/authContext';
 import { useNotificacao } from '../context/notificacaoContext';
 
 import styles from './lojaArtesao.module.css';
-
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+import { API_URL } from '../api';
 
 interface Produto {
     id: number;
@@ -236,8 +235,6 @@ function LojaArtesao() {
         setSeguindo((estadoAnterior) => !estadoAnterior);
     }
 
-
-
     async function handleEnviarMensagem() {
         if (isPending || enviandoMensagem) return;
 
@@ -300,8 +297,6 @@ function LojaArtesao() {
             setEnviandoMensagem(false);
         }
     }
-
-
 
     return (
         <div className={styles.paginaLojaArtesao}>

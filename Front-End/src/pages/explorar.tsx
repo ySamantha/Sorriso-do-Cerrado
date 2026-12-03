@@ -1,18 +1,19 @@
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
 
 import BarraNavegacao from '../componentes/barraNavegacao';
 import Rodape from '../componentes/rodape';
-import CartaoProduto from '../componentes/cards';
+import CartaoProduto from '../componentes/cartaoProduto';
+import CartaoArtesao, { type Artesao } from '../componentes/cartaoArtesao';
 import PainelFiltros from '../componentes/painelFiltros';
 import { useBuscaProdutos } from '../hooks/useBuscaProdutos';
 import { useFavoritosIds } from '../hooks/useFavoritosIds';
+import { embaralhar, sortear } from '../utils/aleatorio';
 
 import styles from './explorar.module.css';
-
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+import { API_URL } from '../api';
 
 const categorias = [
     'Moda e acessórios',
@@ -26,16 +27,8 @@ const categorias = [
     'Presentes e lembranças',
 ];
 
-interface Artesao {
-    id: string | number;
-    nome: string;
-    iniciais: string;
-    avatar: string | null;
-    bannerImage: string | null;
-    localizacao: string;
-    categoria: string;
-    avaliacao: string;
-}
+const QUANTIDADE_PRODUTOS_DESTAQUE = 4;
+const QUANTIDADE_ARTESAOS_DESTAQUE = 3;
 
 function Explorar() {
     const {
@@ -55,7 +48,7 @@ function Explorar() {
     useEffect(() => {
         axios
             .get<Artesao[]>(`${API_URL}/usuarios/artesaos`)
-            .then(({ data }) => setArtesaosBanco(data))
+            .then(({ data }) => setArtesaosBanco(embaralhar(data)))
             .catch((error) =>
                 console.error('Erro ao buscar artesãos na tela explorar:', error)
             );
@@ -86,6 +79,13 @@ function Explorar() {
 
         return correspondeBusca && correspondeCategoria;
     });
+
+    const artesaosDestaque = artesaosFiltrados.slice(0, QUANTIDADE_ARTESAOS_DESTAQUE);
+
+    const produtosDestaque = useMemo(
+        () => sortear(produtos, QUANTIDADE_PRODUTOS_DESTAQUE),
+        [produtos]
+    );
 
     return (
         <div className={styles.paginaExplorar}>
@@ -157,7 +157,7 @@ function Explorar() {
                         </div>
 
                         <div className={styles.gradeProdutos}>
-                            {produtos.map((produto) => (
+                            {produtosDestaque.map((produto) => (
                                 <CartaoProduto
                                     key={produto.id}
                                     product={produto}
@@ -182,39 +182,8 @@ function Explorar() {
                         </div>
 
                         <div className={styles.gradeArtesaos}>
-                            {artesaosFiltrados.map((artesao) => (
-                                <Link
-                                    to={`/loja-artesao/${artesao.id}`}
-                                    className={styles.cartaoArtesao}
-                                    key={artesao.id}
-                                >
-                                    <div className={styles.bannerArtesao}>
-                                        {artesao.bannerImage && (
-                                            <img src={artesao.bannerImage} alt="" />
-                                        )}
-                                    </div>
-
-                                    <div className={styles.conteudoArtesao}>
-                                        <div className={styles.avatarArtesao}>
-                                            {artesao.avatar ? (
-                                                <img src={artesao.avatar} alt={artesao.nome} />
-                                            ) : (
-                                                <span>{artesao.iniciais}</span>
-                                            )}
-                                        </div>
-
-                                        <h3>{artesao.nome}</h3>
-
-                                        <p className={styles.localizacaoCategoriaArtesao}>
-                                            {artesao.localizacao} • {artesao.categoria}
-                                        </p>
-
-                                        <div className={styles.avaliacaoArtesao}>
-                                            <span>★</span>
-                                            <p>{artesao.avaliacao} de avaliação</p>
-                                        </div>
-                                    </div>
-                                </Link>
+                            {artesaosDestaque.map((artesao) => (
+                                <CartaoArtesao key={artesao.id} artesao={artesao} compacto />
                             ))}
                         </div>
                     </section>
