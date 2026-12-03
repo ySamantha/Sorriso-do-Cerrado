@@ -2,8 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import axios from 'axios';
 import { useNotificacao } from '../context/notificacaoContext';
 import styles from './saldoArtesao.module.css';
-
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+import { API_URL } from '../api';
 
 interface Saldo {
   repasseAutomatico: boolean;

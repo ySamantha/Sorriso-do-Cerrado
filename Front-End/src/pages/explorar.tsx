@@ -11,8 +11,7 @@ import { useBuscaProdutos } from '../hooks/useBuscaProdutos';
 import { useFavoritosIds } from '../hooks/useFavoritosIds';
 
 import styles from './explorar.module.css';
-
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+import { API_URL } from '../api';
 
 const categorias = [
     'Moda e acessórios',

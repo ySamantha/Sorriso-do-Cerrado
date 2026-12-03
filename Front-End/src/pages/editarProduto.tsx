@@ -5,6 +5,7 @@ import BarraNavegacao from '../componentes/barraNavegacao';
 import Rodape from '../componentes/rodape';
 import { useNotificacao } from '../context/notificacaoContext';
 import styles from './adicionarProduto.module.css';
+import { API_URL } from '../api';
 
 const CATEGORIAS = [
   'Moda e acessórios',
@@ -57,7 +58,7 @@ function EditarProduto() {
     const fetchProduto = async () => {
       try {
         const response = await axios.get(
-          `http://localhost:3000/produtos/${id}`
+          `${API_URL}/produtos/${id}`
         );
 
         const produto = response.data;
@@ -119,7 +120,7 @@ function EditarProduto() {
     const formData = new FormData();
     formData.append('imagem', arquivoImagem);
 
-    const res = await axios.post('http://localhost:3000/upload', formData, {
+    const res = await axios.post(`${API_URL}/upload`, formData, {
       headers: {
         'Content-Type': 'multipart/form-data',
       },
@@ -154,7 +155,7 @@ function EditarProduto() {
       };
 
       await axios.put(
-        `http://localhost:3000/produtos/${id}`,
+        `${API_URL}/produtos/${id}`,
         produtoAtualizado,
         {
           withCredentials: true,

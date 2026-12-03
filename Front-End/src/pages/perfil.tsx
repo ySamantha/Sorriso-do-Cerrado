@@ -9,6 +9,7 @@ import BarraNavegacao from '../componentes/barraNavegacao';
 import CardProduto from '../componentes/cards';
 import Rodape from '../componentes/rodape';
 import styles from './perfil.module.css';
+import { API_URL } from '../api';
 
 type AbaPerfil = 'visao-geral' | 'editar-dados' | 'alterar-senha';
 
@@ -26,7 +27,6 @@ interface ProdutoFavorito {
   imagemURL?: string;
 }
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 const TAMANHO_MAXIMO_FOTO = 10 * 1024 * 1024;
 
 function Perfil() {

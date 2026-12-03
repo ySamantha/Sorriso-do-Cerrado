@@ -8,8 +8,7 @@ import { useNotificacao } from '../context/notificacaoContext';
 import PedidosArtesao from './pedidosArtesao';
 import ConfiguracoesLojaArtesao from './configuracoesLojaArtesao';
 import styles from './adminPainel.module.css';
-
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+import { API_URL } from '../api';
 
 type AbaPainel = 'resumo' | 'produtos' | 'pedidos' | 'configuracoes-loja';
 
@@ -174,7 +173,7 @@ function AdminPainel() {
 
   const fetchProdutos = async () => {
     try {
-      const response = await axios.get('http://localhost:3000/produtos/meus', {
+      const response = await axios.get(`${API_URL}/produtos/meus`, {
         withCredentials: true,
       });
 
@@ -265,7 +264,7 @@ function AdminPainel() {
 
     if (confirmar) {
       try {
-        await axios.delete(`http://localhost:3000/produtos/${id}`, {
+        await axios.delete(`${API_URL}/produtos/${id}`, {
           withCredentials: true,
         });
 

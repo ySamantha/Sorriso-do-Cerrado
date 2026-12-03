@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
+import { API_URL } from '../api';
 
 export type Ordem = 'recentes' | 'antigos' | 'maior_preco' | 'menor_preco';
 
@@ -55,7 +56,7 @@ export function useBuscaProdutos() {
 
       try {
         const { data } = await axios.get<ProdutoBusca[]>(
-          'http://localhost:3000/produtos',
+          `${API_URL}/produtos`,
           {
             params: {
               busca: filtros.busca.trim() || undefined,

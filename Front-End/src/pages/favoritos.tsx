@@ -5,6 +5,7 @@ import BarraNavegacao from '../componentes/barraNavegacao';
 import Rodape from '../componentes/rodape';
 import { useAuth } from '../auth/authContext';
 import styles from './favoritos.module.css';
+import { API_URL } from '../api';
 
 interface Produto {
   id: number;
@@ -21,7 +22,7 @@ function Favoritos() {
     const buscarFavoritos = async () => {
       if (isAuthenticated) {
         try {
-          const res = await axios.get('http://localhost:3000/favoritos', {
+          const res = await axios.get(`${API_URL}/favoritos`, {
             withCredentials: true,
           });
 

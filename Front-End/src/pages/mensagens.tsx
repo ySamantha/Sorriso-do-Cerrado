@@ -6,8 +6,7 @@ import { useAuth } from '../auth/authContext';
 import BarraNavegacao from '../componentes/barraNavegacao';
 import Rodape from '../componentes/rodape';
 import styles from './mensagens.module.css';
-
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+import { API_URL } from '../api';
 
 interface Conversa {
     id: number;
@@ -22,7 +21,6 @@ interface Conversa {
     ultimaMensagemEm: string | null;
     mensagensNaoLidas: number;
 }
-
 
 interface Mensagem {
     id: number;

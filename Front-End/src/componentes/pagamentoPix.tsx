@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import styles from './pagamentoPix.module.css';
+import { API_URL } from '../api';
 
 export interface DadosPix {
   brCode: string;
@@ -26,7 +27,7 @@ function PagamentoPix({ vendaId, pix, onPago, onExpirado }: PagamentoPixProps) {
     const consultarPagamento = async () => {
       try {
         const { data } = await axios.get(
-          `http://localhost:3000/vendas/${vendaId}/pagamento`,
+          `${API_URL}/vendas/${vendaId}/pagamento`,
           { withCredentials: true }
         );
 
@@ -51,7 +52,7 @@ function PagamentoPix({ vendaId, pix, onPago, onExpirado }: PagamentoPixProps) {
     setErroSimulacao('');
     try {
       await axios.post(
-        `http://localhost:3000/vendas/${vendaId}/simular-pagamento`,
+        `${API_URL}/vendas/${vendaId}/simular-pagamento`,
         {},
         { withCredentials: true }
       );

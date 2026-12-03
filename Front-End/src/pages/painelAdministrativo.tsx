@@ -5,8 +5,7 @@ import BarraNavegacao from '../componentes/barraNavegacao';
 import Rodape from '../componentes/rodape';
 import { useNotificacao } from '../context/notificacaoContext';
 import styles from './painelAdministrativo.module.css';
-
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+import { API_URL } from '../api';
 
 interface Indicadores {
   usuarios: number;

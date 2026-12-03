@@ -8,6 +8,7 @@ import BarraNavegacao from '../componentes/barraNavegacao';
 import ImagemProduto from '../componentes/imagemProduto';
 import Rodape from '../componentes/rodape';
 import styles from './detalhesProduto.module.css';
+import { API_URL } from '../api';
 
 interface Produto {
   id: number;
@@ -34,7 +35,7 @@ function DetalheProduto() {
     const fetchProduto = async () => {
       try {
         const response = await axios.get(
-          `http://localhost:3000/produtos/${id}`
+          `${API_URL}/produtos/${id}`
         );
 
         setProduto(response.data);
@@ -57,7 +58,7 @@ function DetalheProduto() {
     const fetchFavorito = async () => {
       try {
         const response = await axios.get<Produto[]>(
-          'http://localhost:3000/favoritos',
+          `${API_URL}/favoritos`,
           { withCredentials: true }
         );
         const produtoId = Number(id);
@@ -96,14 +97,14 @@ function DetalheProduto() {
 
     try {
       if (isFavorited) {
-        await axios.delete(`http://localhost:3000/favoritos/${produto.id}`, {
+        await axios.delete(`${API_URL}/favoritos/${produto.id}`, {
           withCredentials: true,
         });
         setIsFavorited(false);
         mostrarNotificacao('Produto removido dos favoritos.', 'aviso');
       } else {
         await axios.post(
-          'http://localhost:3000/favoritos',
+          `${API_URL}/favoritos`,
           { id_produto: produto.id },
           { withCredentials: true }
         );
