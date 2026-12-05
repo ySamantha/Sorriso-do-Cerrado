@@ -1,16 +1,19 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 
 import BarraNavegacao from '../componentes/barraNavegacao';
 import Rodape from '../componentes/rodape';
 import CartaoProduto from '../componentes/cartaoProduto';
 import PainelFiltros from '../componentes/painelFiltros';
+import Paginacao from '../componentes/paginacao';
 import { useBuscaProdutos } from '../hooks/useBuscaProdutos';
 import { useFavoritosIds } from '../hooks/useFavoritosIds';
+import { usePaginacao } from '../hooks/usePaginacao';
 
 import styles from './produtos.module.css';
 
 const TODAS = 'Todas';
+const PRODUTOS_POR_PAGINA = 20;
 
 const categorias = [
   TODAS,
@@ -36,6 +39,12 @@ function Produtos() {
     temFiltrosAtivos,
   } = useBuscaProdutos();
   const favoritosIds = useFavoritosIds();
+  const refInicioLista = useRef<HTMLElement>(null);
+  const { pagina, totalPaginas, itensDaPagina, irParaPagina } = usePaginacao(
+    produtos,
+    PRODUTOS_POR_PAGINA,
+    JSON.stringify(filtros)
+  );
 
   const categoriaSelecionada = filtros.categorias[0] ?? TODAS;
 
@@ -111,7 +120,7 @@ function Produtos() {
           />
         </section>
 
-        <section className={styles.secaoListagem}>
+        <section className={styles.secaoListagem} ref={refInicioLista}>
           {carregando ? (
             <div className={styles.mensagemVazia}>
               <p>Carregando produtos...</p>
@@ -127,15 +136,24 @@ function Produtos() {
               </p>
             </div>
           ) : (
-            <div className={styles.gradeProdutos}>
-              {produtos.map((produto) => (
-                <CartaoProduto
-                  key={produto.id}
-                  product={produto}
-                  favoritadoInicial={favoritosIds.includes(produto.id)}
-                />
-              ))}
-            </div>
+            <>
+              <div className={styles.gradeProdutos}>
+                {itensDaPagina.map((produto) => (
+                  <CartaoProduto
+                    key={produto.id}
+                    product={produto}
+                    favoritadoInicial={favoritosIds.includes(produto.id)}
+                  />
+                ))}
+              </div>
+
+              <Paginacao
+                pagina={pagina}
+                totalPaginas={totalPaginas}
+                onMudarPagina={irParaPagina}
+                refInicioLista={refInicioLista}
+              />
+            </>
           )}
         </section>
       </main>

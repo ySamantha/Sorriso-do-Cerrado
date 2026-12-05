@@ -1,10 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
 
 import BarraNavegacao from '../componentes/barraNavegacao';
 import Rodape from '../componentes/rodape';
 import CartaoArtesao, { type Artesao } from '../componentes/cartaoArtesao';
+import Paginacao from '../componentes/paginacao';
+import { usePaginacao } from '../hooks/usePaginacao';
 
 import styles from './artesaos.module.css';
 import { API_URL } from '../api';
@@ -21,6 +23,8 @@ const categorias = [
     'Jardim e plantas',
     'Presentes e lembranças',
 ];
+
+const ARTESAOS_POR_PAGINA = 20;
 
 function Artesaos() {
     const [termoBusca, setTermoBusca] = useState('');
@@ -59,6 +63,13 @@ function Artesaos() {
 
         return correspondeCategoria && correspondeBusca;
     });
+
+    const refInicioLista = useRef<HTMLElement>(null);
+    const { pagina, totalPaginas, itensDaPagina, irParaPagina } = usePaginacao(
+        artesaosFiltrados,
+        ARTESAOS_POR_PAGINA,
+        `${termoBusca}|${categoriaSelecionada}`
+    );
 
     function handleBuscar(event: React.FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -111,17 +122,26 @@ function Artesaos() {
                 </section>
 
                 {/* Grade de todos os artesãos */}
-                <section className={styles.secaoListagem}>
+                <section className={styles.secaoListagem} ref={refInicioLista}>
                     {artesaosFiltrados.length === 0 ? (
                         <div className={styles.mensagemVazia}>
                             <p>Nenhum artesão encontrado para os filtros selecionados.</p>
                         </div>
                     ) : (
-                        <div className={styles.gradeArtesaos}>
-                            {artesaosFiltrados.map((artesao) => (
-                                <CartaoArtesao key={artesao.id} artesao={artesao} />
-                            ))}
-                        </div>
+                        <>
+                            <div className={styles.gradeArtesaos}>
+                                {itensDaPagina.map((artesao) => (
+                                    <CartaoArtesao key={artesao.id} artesao={artesao} />
+                                ))}
+                            </div>
+
+                            <Paginacao
+                                pagina={pagina}
+                                totalPaginas={totalPaginas}
+                                onMudarPagina={irParaPagina}
+                                refInicioLista={refInicioLista}
+                            />
+                        </>
                     )}
                 </section>
             </main>
